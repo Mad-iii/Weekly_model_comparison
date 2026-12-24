@@ -3,9 +3,12 @@
 An Astro project with one TaskFlow DAG, `weekly_model_comparison`, that runs weekly and compares
 two models on the scikit-learn breast cancer dataset.
 
-```
-preprocess_data -> train_baseline  --\
-                -> train_candidate ---> evaluate_models
+```mermaid
+flowchart LR
+    P[preprocess_data] --> B[train_baseline<br/>logistic regression]
+    P --> C[train_candidate<br/>random forest]
+    B --> E[evaluate_models<br/>better ROC AUC wins]
+    C --> E
 ```
 
 | Task | What it does |
@@ -41,3 +44,7 @@ python -m pytest
 ```
 
 DAG file: `dags/weekly_model_comparison.py`. Pipeline code: `include/ml_pipeline.py`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
